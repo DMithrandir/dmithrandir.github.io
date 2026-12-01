@@ -1,12 +1,13 @@
-{%- comment -%}
+{% comment %}
   全站统一顶栏（唯一结构来源）。首页 index.html 与所有 Jekyll 子页面共用本 include。
   ─ 样式：首页走 assets/b/system.css 导航段 ＋ cards.css panel/stage ＋ 页内 menu-card 覆盖；
     子页面走 assets/css/topbar.css（前两者的 header.nav 作用域抽取，改顶栏样式时两处同步）。
   ─ 行为：首页 assets/b/system.js 的 nav()；子页面 assets/js/topbar.js（同源抽取）。
   ─ 工作台：blog-redesign/b/header.html 是本文件的发布源快照（build.mjs 用它做预览，
     publish.mjs 发布时写入这里）。直接改本文件后请同步回快照。
-  ─ 「读最新一篇」与首页 hero 的主行动保持一致（手工策展，改首页时一起改）。
-{%- endcomment -%}
+  ─ 五个主题：AI 工程 / 评测 / 审核 / 投资 / 算法（MCMC 暂归算法）。
+    「读最新一篇」与首页 hero 的主行动保持一致（手工策展，改首页时一起改）。
+{% endcomment %}
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="{% if page.url == '/' %}#top{% else %}#main{% endif %}">跳到正文</a>
@@ -16,29 +17,7 @@
         <a class="nav__link" href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' or page.layout == 'post' or page.url contains '/trust-and-safety' or page.url contains '/governance' or page.url contains '/eval' or page.url contains '/research' or page.url contains '/mcmc' or page.url contains '/gold' or page.url contains '/series' or page.url contains '/x2cad' %} aria-current="page"{% endif %}>文章 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-3" href="{{ '/trust-and-safety/' | relative_url }}">
-              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
-                <div class="d-card" aria-hidden="true">
-                  <div class="d-card__row"><h5>审核策略</h5><span>5 篇</span></div>
-                  <div class="d-note__line"><i>✓</i><span>判定链路与灰区案例</span></div>
-                  <div class="d-note__line"><i>✓</i><span>知识系统 · Agentic 审核</span></div>
-                </div>
-              </div></div></div>
-              <span class="t-card">审核策略</span>
-              <span>怎么判定，口径怎么立</span>
-            </a>
-            <a class="menu-card span-3" href="{{ '/research/' | relative_url }}">
-              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
-                <div class="d-card" aria-hidden="true">
-                  <div class="d-card__row"><h5>研究笔记</h5><span>8 篇</span></div>
-                  <div class="d-note__line"><i>✓</i><span>噪声与 MCMC，逐条复核</span></div>
-                  <div class="d-note__line"><i>✓</i><span>配一个可拖的实验台</span></div>
-                </div>
-              </div></div></div>
-              <span class="t-card">研究笔记</span>
-              <span>重算重跑</span>
-            </a>
-            <a class="menu-card span-3" href="{{ '/series/ai-harness/' | relative_url }}">
+            <a class="menu-card" href="{{ '/series/ai-harness/' | relative_url }}">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
                 <div class="d-card" aria-hidden="true">
                   <div class="d-card__row"><h5>AI 工程</h5><span>1 篇</span></div>
@@ -49,7 +28,7 @@
               <span class="t-card">AI 工程</span>
               <span>模型之外的那一层</span>
             </a>
-            <a class="menu-card span-3" href="{{ '/eval/' | relative_url }}">
+            <a class="menu-card" href="{{ '/eval/' | relative_url }}">
               <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
                 <div class="d-card" aria-hidden="true">
                   <div class="d-card__row"><h5>评测</h5><span>5 篇</span></div>
@@ -60,10 +39,42 @@
               <span class="t-card">评测</span>
               <span>一把尺子，怎么量得准</span>
             </a>
+            <a class="menu-card" href="{{ '/trust-and-safety/' | relative_url }}">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
+                <div class="d-card" aria-hidden="true">
+                  <div class="d-card__row"><h5>审核</h5><span>5 篇</span></div>
+                  <div class="d-note__line"><i>✓</i><span>判定链路与灰区案例</span></div>
+                  <div class="d-note__line"><i>✓</i><span>知识系统 · Agentic 审核</span></div>
+                </div>
+              </div></div></div>
+              <span class="t-card">审核</span>
+              <span>怎么判定，口径怎么立</span>
+            </a>
+            <a class="menu-card" href="{{ '/gold/' | relative_url }}">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
+                <div class="d-card" aria-hidden="true">
+                  <div class="d-card__row"><h5>投资</h5><span>3 篇</span></div>
+                  <div class="d-note__line"><i>✓</i><span>债务流动性与实际利率</span></div>
+                  <div class="d-note__line"><i>✓</i><span>估值信号的方向证伪</span></div>
+                </div>
+              </div></div></div>
+              <span class="t-card">投资</span>
+              <span>黄金、央行与一次回测</span>
+            </a>
+            <a class="menu-card" href="{{ '/mcmc/' | relative_url }}">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner">
+                <div class="d-card" aria-hidden="true">
+                  <div class="d-card__row"><h5>算法</h5><span>8 篇</span></div>
+                  <div class="d-note__line"><i>✓</i><span>噪声注入与 MCMC 收敛</span></div>
+                  <div class="d-note__line"><i>✓</i><span>八篇复盘，含交互实验台</span></div>
+                </div>
+              </div></div></div>
+              <span class="t-card">算法</span>
+              <span>一条不等式能做什么</span>
+            </a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="{% if page.url == '/' %}#projects{% else %}{{ '/#projects' | relative_url }}{% endif %}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>项目</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>关于</a></div>
       <div class="nav__item"><a class="nav__link" href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>归档</a></div>
     </nav>

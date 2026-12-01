@@ -122,11 +122,11 @@ header.nav .nav__menu {
   }
   header.nav .nav__item:hover > .nav__link .chev, header.nav .nav__item:focus-within > .nav__link .chev { transform: rotate(180deg); }
 }
-header.nav .nav__menu .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--card-gap); }
-header.nav .nav__menu .grid > * { min-width: 0; grid-column: 1 / -1; }
+header.nav .nav__menu .grid { display: grid; grid-template-columns: 1fr; column-gap: var(--gutter); row-gap: var(--card-gap); }
+header.nav .nav__menu .grid > * { min-width: 0; }
 @media (min-width: 1024px) {
-  header.nav .nav__menu .span-3 { grid-column: auto / span 3; }
-  header.nav .nav__menu .span-4 { grid-column: auto / span 4; }
+  /* 五个主题卡一行（AI 工程 / 评测 / 审核 / 投资 / 算法） */
+  header.nav .nav__menu .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* 三张线卡：标题 ＋ 一句说明 ＋ 画框面板 */

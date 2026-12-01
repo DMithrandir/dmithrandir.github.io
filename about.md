@@ -39,5 +39,4 @@ description: "一个关于判定机制、审核策略、知识系统与 Agentic 
 
 - 审核策略（五篇先读）：[入口页]({{ '/trust-and-safety/' | relative_url }})
 - GitHub：[@DMithrandir](https://github.com/DMithrandir)
-- 项目：[项目]({{ '/projects/' | relative_url }})
 - 订阅：[RSS]({{ '/feed.xml' | relative_url }})

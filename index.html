@@ -11,10 +11,10 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>灰度 · AI 治理与系统笔记</title>
-<meta name="description" content="审核策略、MCMC 研究复盘与 AI 工程三条线，13 篇长文。最新：AI Agent 审核架构（2026-11-16）。">
+<meta name="description" content="AI 工程、评测、审核、投资与算法五个主题的长文笔记。写完就发。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="灰度 · AI 治理与系统笔记">
-<meta property="og:description" content="审核策略 5 篇 · 研究笔记 8 篇 · AI 工程 1 篇，写完就发。">
+<meta property="og:description" content="AI 工程 · 评测 · 审核 · 投资 · 算法，写完就发。">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/b/favicon.svg" type="image/svg+xml">
@@ -119,13 +119,6 @@ layout: null
 /* ── 最近更新 ── */
 #latest .rows > li { padding-block: var(--s-5); }
 #latest .rows a.rows__name { color: var(--ink); }
-/* ── iris 面板（基色深面板，反相带内） ── */
-#projects .mo-panel { background: #111111; border-radius: var(--r-lg); padding: var(--s-7); }
-#projects .p-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid rgb(255 255 255 / .12); }
-#projects .p-row:last-child { border-bottom: 0; }
-#projects .p-row h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); color: #f2f2f2; }
-#projects .p-row p { grid-column: 1; margin: 0; color: #b8b8b8; font-size: var(--t-small); }
-#projects .p-row .tag { grid-row: 1; grid-column: 2; align-self: start; height: 22px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; background: rgb(255 255 255 / .08); color: #d8cfc6; white-space: nowrap; }
 
 /* ── v2 hero statement：kit 结构＋事实行 ── */
 .hero--statement .hero__say { display: grid; gap: var(--s-4); justify-items: start; }
@@ -143,6 +136,14 @@ layout: null
 .hero--list .rows > li { padding-block: 20px; }
 .hero--list .rows a.rows__name { color: var(--ink); }
 .hero--list .hero__more { margin: var(--s-4) 0 0; }
+/* ── v4：左栏主题列表 ── */
+.hero--list .hero__topics .t-label { margin: 0 0 var(--s-3); color: var(--muted); }
+.hero--list .hero__topics .rows > li { padding-block: 12px; }
+/* ── 顶栏下拉：五主题一行（与 assets/css/topbar.css 同步） ── */
+@media (min-width: 1024px) {
+  .nav__menu .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .nav__menu .grid > * { grid-column: auto; }
+}
 @media (max-width: 639px) {
   .hero--list h1 { font-size: 32px; }
   .hero--list .hero__lead { font-size: 16px; }
@@ -153,64 +154,43 @@ layout: null
 /* 手机端节奏 */
 @media (max-width: 639px) {
   #numbers .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
-  #projects .mo-panel { padding: var(--s-5); }
   #lines .frame--split { min-height: 440px; }
 }
 </style>
 </head>
 <body>
 
+
+
 {% include header.html %}
 
 <main id="top">
 
-  <!-- HERO list：首屏左＝是什么，右＝最新文章列表 -->
+  <!-- HERO list：首屏左＝标题＋五个主题，右＝最新文章（Jekyll 动态，永远最新） -->
   <section class="hero hero--list" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="grid grid--top hero__grid">
         <div class="span-5 hero__say">
           <h1 id="hero-h">AI 治理与系统笔记</h1>
+          <div class="hero__topics">
+            <p class="t-label">主题</p>
+            <ul class="rows">
+              <li><a class="rows__name" href="https://dmithrandir.github.io/series/ai-harness/">AI 工程</a><span class="rows__value">模型之外的那一层</span></li>
+              <li><a class="rows__name" href="https://dmithrandir.github.io/eval/">评测</a><span class="rows__value">一把尺子，怎么量得准</span></li>
+              <li><a class="rows__name" href="https://dmithrandir.github.io/trust-and-safety/">审核</a><span class="rows__value">怎么判定，口径怎么立</span></li>
+              <li><a class="rows__name" href="https://dmithrandir.github.io/gold/">投资</a><span class="rows__value">黄金、央行与一次回测</span></li>
+              <li><a class="rows__name" href="https://dmithrandir.github.io/mcmc/">算法</a><span class="rows__value">一条不等式能做什么</span></li>
+            </ul>
+          </div>
         </div>
         <div class="span-6 start-7 hero__list">
-          <p class="t-label">最近更新</p>
-          <ul class="rows">
-          <li><a class="rows__name" href="https://dmithrandir.github.io/governance/ai-agent-audit/">AI Agent 审核架构：把黑盒单次推理，改造成受限的状态机流水线</a><span class="rows__value">治理 · 11-16</span></li>
-          <li><a class="rows__name" href="https://dmithrandir.github.io/governance/12-appeal/">误伤、漏放与申诉：内容治理的「不可能三角」与联合口径设计</a><span class="rows__value">治理 · 11-16</span></li>
-          <li><a class="rows__name" href="https://dmithrandir.github.io/governance/11-ssot/">SSOT 与迭代流程：规则、判例和知识怎么不各说各话</a><span class="rows__value">治理 · 11-02</span></li>
-          <li><a class="rows__name" href="https://dmithrandir.github.io/mcmc/08-test-time-scaling/">08 · 多采样什么时候帮倒忙</a><span class="rows__value">研究 · 10-26</span></li>
-          <li><a class="rows__name" href="https://dmithrandir.github.io/mcmc/07-reverse-noise/">07 · 反向噪声：把否掉的那一支做成监控</a><span class="rows__value">研究 · 10-26</span></li>
+          <p class="t-label">最新文章</p>
+          <ul class="rows"><li><a class="rows__name" href="https://dmithrandir.github.io/governance/audit-annotation/">审核标注一体化：从「为结果审核」到「为模型训练」</a><span class="rows__value">治理 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/eval/05-humans-in-the-loop/">人是系统里最难建模的变量：专家平台、结算与信任基建</a><span class="rows__value">评测 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/eval/04-rubrics-as-rewards/">分数不能训练，条目才能：Rubrics-as-Rewards 与对抗演化</a><span class="rows__value">评测 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/eval/03-no-neutral-metric/">没有中立的指标：分母、代价比与没人投票过的政策</a><span class="rows__value">评测 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/eval/02-silent-collapse/">榜单为什么会静默崩溃：2026 年评测信任危机复盘</a><span class="rows__value">评测 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/eval/01-same-ruler/">离开审核再看模型评测：我们一直在修同一把尺子</a><span class="rows__value">评测 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/gold/03-backtest-falsification/">03 · 「便宜」不是买入信号：一次方向相反的回测</a><span class="rows__value">投资 · 11-25</span></li><li><a class="rows__name" href="https://dmithrandir.github.io/gold/02-implied-real-yield/">02 · 黄金隐含的实际利率，和一场符号之争</a><span class="rows__value">投资 · 11-25</span></li>
           </ul>
           <p class="hero__more"><a class="link" href="https://dmithrandir.github.io/blog/">全部文章</a></p>
         </div>
       </div>
     </div></div>
-  </section>
-
-  <!-- #projects 反相浅带 + iris-opens（moment 2）：内嵌基色面板 -->
-  <section class="section ground-inverse" id="projects" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head section-head--row">
-        <h2 id="projects-h">三个机制设计 <span class="muted">都在真实业务里跑过。</span></h2>
-        <a class="link" href="https://dmithrandir.github.io/projects/">全部项目</a>
-      </div>
-      <div class="mo-panel">
-                <div class="p-row">
-          <h3>灰度案例判定框架</h3>
-          <span class="tag">机制设计 · 2025</span>
-          <p>把「判不了的案例」从感觉变成统计：双层判定、三段决策、9 类归因编码，两个模型加一位人工三票多数决。</p>
-        </div>
-        <div class="p-row">
-          <h3>政策下发与培训自动化</h3>
-          <span class="tag">流程设计 · 2022 – 2025</span>
-          <p>多市场政策下发与培训走同一条流水线：政策拆成可执行判据，判据进知识库，知识库驱动培训与抽检。</p>
-        </div>
-        <div class="p-row">
-          <h3>审核知识系统（单一事实来源）</h3>
-          <span class="tag">系统设计 · 2023 – 2025</span>
-          <p>散落在文档、群聊与口头约定里的判定口径，收敛成唯一可检索的事实来源；改完全站视图不散。</p>
-        </div>
-      </div>
-    </div>
   </section>
 
 </main>
@@ -229,8 +209,8 @@ layout: null
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>灰度</a>
           <p class="footer__lede">AI 内容治理、模型评测与工程笔记。</p>
         </div>
-        <div class="span-3 footer__col"><h3>三条线</h3><ul><li><a href="https://dmithrandir.github.io/trust-and-safety/">审核策略</a></li><li><a href="https://dmithrandir.github.io/research/">研究笔记</a></li><li><a href="https://dmithrandir.github.io/series/ai-harness/">AI 工程</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>站内</h3><ul><li><a href="#top">首页</a></li><li><a href="#projects">项目</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>主题</h3><ul><li><a href="https://dmithrandir.github.io/series/ai-harness/">AI 工程</a></li><li><a href="https://dmithrandir.github.io/eval/">评测</a></li><li><a href="https://dmithrandir.github.io/trust-and-safety/">审核</a></li><li><a href="https://dmithrandir.github.io/gold/">投资</a></li><li><a href="https://dmithrandir.github.io/mcmc/">算法</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>站内</h3><ul><li><a href="#top">首页</a></li><li><a href="https://dmithrandir.github.io/archive/">归档</a></li></ul></div>
         <div class="span-3 footer__col"><h3>找到我</h3><ul><li><a href="https://github.com/DMithrandir">GitHub</a></li><li><a href="https://dmithrandir.github.io/feed.xml">RSS</a></li><li><a href="https://dmithrandir.github.io/archive/">归档</a></li></ul></div>
       </div>
       <div class="footer__legal">

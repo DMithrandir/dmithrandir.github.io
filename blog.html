@@ -3,38 +3,56 @@ layout: list
 title: 文章
 permalink: /blog/
 eyebrow: "WRITING"
-description: "审核策略、研究笔记、AI 工程三条线。写下来的，都是做过的。"
+description: "AI 工程、评测、审核、投资、算法五个主题的长文笔记。写下来的，都是做过的。"
 ---
-{%- assign track_policy = site.posts | where_exp: "p", "p.categories contains '治理框架'" -%}
-{%- assign track_notes = site.posts | where_exp: "p", "p.categories contains '研究笔记'" -%}
-{%- assign track_eng = site.posts | where_exp: "p", "p.categories contains '工程笔记'" -%}
+{%- assign g_eng = site.posts | where_exp: "p", "p.categories contains '工程笔记'" -%}
+{%- assign g_eval = site.posts | where: "series", "ai-eval" | sort: "series_part" -%}
+{%- assign g_audit = site.posts | where_exp: "p", "p.categories contains '治理框架'" | reverse -%}
+{%- assign g_invest = site.posts | where: "series", "gold-macro" | sort: "series_part" -%}
+{%- assign g_algo = site.posts | where: "series", "noise-mcmc" | sort: "series_part" -%}
 
-{% include section-head.html title="三条线" sub="START HERE" link="/archive/" link_label="按年份看" %}
+{% include section-head.html title="五个主题" sub="START HERE" link="/archive/" link_label="按年份看" %}
 
 <ol class="post-index">
   <li class="post-row" style="--i: 0">
-    <a class="post-row-link" href="{{ '/trust-and-safety/' | relative_url }}">
+    <a class="post-row-link" href="{{ '/series/ai-harness/' | relative_url }}">
       <span class="row-num">01</span>
-      <span class="row-title">审核策略 · {{ track_policy.size }} 篇</span>
+      <span class="row-title">AI 工程 · {{ g_eng.size }} 篇</span>
+      <span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="row-excerpt">模型之外的那一层：上下文、工具、评测、失败形态；自己搭、自己测、自己踩坑。</p>
+  </li>
+  <li class="post-row" style="--i: 1">
+    <a class="post-row-link" href="{{ '/eval/' | relative_url }}">
+      <span class="row-num">02</span>
+      <span class="row-title">评测 · {{ g_eval.size }} 篇</span>
+      <span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="row-excerpt">尺子怎么造、怎么校、怎么坏：指标口径、榜单信任、Rubrics-as-Rewards、专家结算。</p>
+  </li>
+  <li class="post-row" style="--i: 2">
+    <a class="post-row-link" href="{{ '/trust-and-safety/' | relative_url }}">
+      <span class="row-num">03</span>
+      <span class="row-title">审核 · {{ g_audit.size }} 篇</span>
       <span class="row-arrow" aria-hidden="true">→</span>
     </a>
     <p class="row-excerpt">审核链路 → 灰度判定 → 知识系统 → Agentic 审核 → 审标一体；从五篇总纲进，再决定读哪篇。</p>
   </li>
-  <li class="post-row" style="--i: 1">
-    <a class="post-row-link" href="{{ '/research/' | relative_url }}">
-      <span class="row-num">02</span>
-      <span class="row-title">研究笔记 · {{ track_notes.size }} 篇</span>
+  <li class="post-row" style="--i: 3">
+    <a class="post-row-link" href="{{ '/gold/' | relative_url }}">
+      <span class="row-num">04</span>
+      <span class="row-title">投资 · {{ g_invest.size }} 篇</span>
       <span class="row-arrow" aria-hidden="true">→</span>
     </a>
-    <p class="row-excerpt">按专题组织：MCMC 与噪声注入（8 篇）已完结；新的研究线各开一个专题页。</p>
+    <p class="row-excerpt">黄金、债务与实际利率：把因果链拆开，再拿估值信号做一次样本外回测。</p>
   </li>
-  <li class="post-row" style="--i: 2">
-    <a class="post-row-link" href="{{ '/series/ai-harness/' | relative_url }}">
-      <span class="row-num">03</span>
-      <span class="row-title">AI 工程 · {{ track_eng.size }} 篇</span>
+  <li class="post-row" style="--i: 4">
+    <a class="post-row-link" href="{{ '/mcmc/' | relative_url }}">
+      <span class="row-num">05</span>
+      <span class="row-title">算法 · {{ g_algo.size }} 篇</span>
       <span class="row-arrow" aria-hidden="true">→</span>
     </a>
-    <p class="row-excerpt">模型之外的那一层：上下文、工具、评测、失败形态；自己搭、自己测、自己踩坑。</p>
+    <p class="row-excerpt">MCMC 与噪声注入：从定理与证明到对照实验，再把同一条不等式反过来做成审计工具。</p>
   </li>
 </ol>
 
@@ -50,10 +68,39 @@ description: "审核策略、研究笔记、AI 工程三条线。写下来的，
   </ul>
 </div>
 
+{% include section-head.html title="AI 工程" sub="AI ENGINEERING" link="/series/ai-harness/" link_label="主题页" %}
 <ol class="post-index">
-  {%- for post in site.posts %}
+  {%- for post in g_eng %}
     {% include post-row.html post=post index=forloop.index excerpt=true %}
   {%- endfor %}
 </ol>
 
-<p class="block-foot">按年份看 → <a href="{{ '/archive/' | relative_url }}">归档</a>　·　订阅 → <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+{% include section-head.html title="评测" sub="EVALUATION" link="/eval/" link_label="主题页" %}
+<ol class="post-index">
+  {%- for post in g_eval %}
+    {% include post-row.html post=post index=forloop.index excerpt=true %}
+  {%- endfor %}
+</ol>
+
+{% include section-head.html title="审核" sub="TRUST & SAFETY" link="/trust-and-safety/" link_label="主题页" %}
+<ol class="post-index">
+  {%- for post in g_audit %}
+    {% include post-row.html post=post index=forloop.index excerpt=true %}
+  {%- endfor %}
+</ol>
+
+{% include section-head.html title="投资" sub="INVESTMENT" link="/gold/" link_label="主题页" %}
+<ol class="post-index">
+  {%- for post in g_invest %}
+    {% include post-row.html post=post index=forloop.index excerpt=true %}
+  {%- endfor %}
+</ol>
+
+{% include section-head.html title="算法" sub="ALGORITHMS" link="/mcmc/" link_label="主题页" %}
+<ol class="post-index">
+  {%- for post in g_algo %}
+    {% include post-row.html post=post index=forloop.index excerpt=true %}
+  {%- endfor %}
+</ol>
+
+<p class="block-foot">按年份看 → <a href="{{ '/archive/' | relative_url }}">归档</a> · 订阅 → <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
