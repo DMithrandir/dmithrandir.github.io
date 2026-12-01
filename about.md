@@ -3,12 +3,8 @@ title: 关于
 permalink: /about/
 layout: page
 eyebrow: "ABOUT"
-description: "一个关于判定机制、审核策略、知识系统与 Agentic 工作流的博客。"
+description: "在充满噪音的系统里做证伪、找边界、定义 Ground Truth。"
 ---
-
-## 关于这个博客
-
-在充满噪音的系统里做证伪、找边界、定义 Ground Truth
 
 ## 关于作者
 
