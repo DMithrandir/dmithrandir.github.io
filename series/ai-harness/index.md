@@ -3,21 +3,18 @@ layout: page
 title: "AI Harness"
 permalink: /series/ai-harness/
 eyebrow: "SERIES · 2026 →"
-description: "模型之外的那一层：上下文、工具、重试、回放与评测。同样的模型，换一层外框，完成率可以差一倍。"
+description: "模型之外的那一层：上下文、工具、重试、回放与评测。记录自己搭 harness 的过程与踩过的坑。"
 ---
 
 {%- assign parts = site.posts | where: "series", "ai-harness" | sort: "series_part" -%}
 
 <p class="post-lead">
-同一个模型，包在不同的一层里，做同一个任务的完成率可以差一倍。这一层没有统一叫法：有人叫 agent 框架，
-有人叫 harness，有人叫脚手架。这里统一叫 harness——模型之外、让任务真正跑起来、并且能复现的那部分。
+Harness 指模型之外的那层代码：组织上下文、提供工具、处理重试与回放，让任务能跑完、能复现。有人叫它 agent 框架，有人叫脚手架，这里统一叫 harness。
 </p>
 
-这套系列不写框架对比，只写自己搭过的东西：上下文怎么组织、工具怎么给、评测怎么跑、失败长什么样。
+这个系列记录我自己搭过的东西：上下文怎么组织，工具怎么给，评测怎么跑，失败长什么样。
 
 {%- if parts.size > 0 %}
-
-这套系列目前有 {{ parts.size }} 篇。
 
 ## 目录
 
