@@ -2,7 +2,7 @@
 layout: page
 title: "噪声、不等式与采样器"
 permalink: /mcmc/
-eyebrow: "专题 01 · MCMC · 2011 → 2026"
+eyebrow: "专题 01 · MCMC"
 math: true
 description: "给马尔可夫链的提议注入零均值噪声，一条不等式说它让提议离目标更近——但它量的是「提议」，不是「链」。"
 ---

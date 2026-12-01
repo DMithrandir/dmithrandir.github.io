@@ -15,7 +15,7 @@ wide: true
     <span class="card-index">{{ t.index }}</span>
     <h3 class="card-title">{{ t.title }}</h3>
     <p class="card-desc">{{ t.blurb }}</p>
-    <p class="card-meta"><span>{{ t.meta }}</span><span class="dot">·</span><span>{{ t.years }}</span></p>
+    <p class="card-meta"><span>{{ t.meta }}</span></p>
     {%- if t.tags %}
     <ul class="card-tags">
       {%- for tag in t.tags %}<li>{{ tag }}</li>{% endfor %}

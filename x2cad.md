@@ -2,7 +2,7 @@
 layout: page
 title: "X2CAD：几何内核与白盒验证台"
 permalink: /x2cad/
-eyebrow: "专题 02 · 几何内核 · 2026 →"
+eyebrow: "专题 02 · 几何内核"
 description: "一个个人维护的 CAD 几何内核与算子级白盒验证台：预言机先行、变异自审、指针式实体引用。"
 ---
 

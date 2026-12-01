@@ -2,7 +2,7 @@
 layout: page
 title: "AI Harness"
 permalink: /series/ai-harness/
-eyebrow: "SERIES · 2026 →"
+eyebrow: "SERIES · AI HARNESS"
 description: "模型之外的那一层：上下文、工具、重试、回放与评测。记录自己搭 harness 的过程与踩过的坑。"
 ---
 

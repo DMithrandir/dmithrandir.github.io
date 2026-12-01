@@ -2,7 +2,7 @@
 title: "2020 年之后：采样器往哪里去了"
 permalink: /mcmc/frontier/
 layout: page
-eyebrow: "MCMC · 2020 → 2026"
+eyebrow: "MCMC · FRONTIER"
 math: true
 description: "第 6 篇问过这条线为什么停在专利架上。这一页按四条线整理 2020 年之后的采样器：连续时间传输、GPU 并行短链、LLM 推理时缩放，以及几个具体学科里的落地。"
 ---
