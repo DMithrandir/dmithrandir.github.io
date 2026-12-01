@@ -3,7 +3,7 @@ layout: list
 title: 文章
 permalink: /blog/
 eyebrow: "WRITING"
-description: "AI 工程、评测、审核、投资、算法五个主题的长文笔记。写下来的，都是做过的。"
+description: "AI 工程、评测、审核、投资、算法等主题的长文笔记。写下来的，都是做过的。"
 ---
 {%- assign g_eng = site.posts | where_exp: "p", "p.categories contains '工程笔记'" -%}
 {%- assign g_eval = site.posts | where: "series", "ai-eval" | sort: "series_part" -%}
@@ -11,7 +11,7 @@ description: "AI 工程、评测、审核、投资、算法五个主题的长文
 {%- assign g_invest = site.posts | where: "series", "gold-macro" | sort: "series_part" -%}
 {%- assign g_algo = site.posts | where: "series", "noise-mcmc" | sort: "series_part" -%}
 
-{% include section-head.html title="五个主题" sub="START HERE" link="/archive/" link_label="按年份看" %}
+{% include section-head.html title="主题" sub="START HERE" link="/archive/" link_label="按年份看" %}
 
 <ol class="post-index">
   <li class="post-row" style="--i: 0">
